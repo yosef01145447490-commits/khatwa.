@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Khatwa | Hoodies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav><a href="#top" aria-label="Khatwa"><img class="mark" src="logo.png" alt="Khatwa"></a><div class="links"><a href="#shop">Collection</a><a href="#fit">Fit</a><a href="#look">Lookbook</a><a href="#how">How to order</a></div><a class="ig" target="_blank" rel="noopener">Instagram</a></nav>
+<main id="top">
+<section id="stage">
+ <div class="info">
+  <div class="tabs" id="tabs"></div>
+  <h1 id="dn"></h1>
+  <p id="dd"></p>
+  <p class="price" id="pr"></p>
+  <button class="sum" id="sum"></button>
+  <a class="btn pri ord" target="_blank" rel="noopener">Order on Instagram</a>
+ </div>
+ <div class="view">
+  <div class="frame"><div class="screen" id="screen"></div><button class="zoom" id="zoom">Enlarge</button></div>
+  <div class="dock"><div class="sw" id="sw2"></div><span id="cn2"></span></div>
+  <div class="modes" id="modes"><button data-m="0">Front</button><button data-m="1">Back</button><button data-m="2">3D</button></div>
+ </div>
+</section>
+<section id="story" class="sec"><p class="mani" id="mani">Khatwa means step. Every great thing starts with one. We make hoodies for people who keep moving, one step at a time.</p></section>
+<section id="shop" class="sec"><h2>The collection</h2><p class="lead">Two designs, four colors. Pick yours and make it yours.</p><div class="grid2" id="coll"></div></section>
+<section id="fit" class="sec"><h2>Find your fit</h2><p class="lead">Choose how it sits. You can change it any time from Customize.</p><div class="fits" id="fits"></div></section>
+<section id="look" class="sec"><h2>Lookbook</h2><p class="lead">The back prints, in every colorway.</p><div class="look" id="lookgrid"></div></section>
+<section id="how" class="sec"><h2>How to order</h2><p class="lead">No checkout, no account. Just a chat.</p><div class="steps"><div class="st"><b>1</b><h3>Pick your hoodie</h3><p>Choose a design, color, size and fit.</p></div><div class="st"><b>2</b><h3>Send us the order</h3><p>Tap Order on Instagram. Your choices are copied, so just paste them in the chat.</p></div><div class="st"><b>3</b><h3>We confirm</h3><p>We reply in the chat to confirm the details and arrange delivery.</p></div></div></section>
+<section id="card">
+ <h2>Inside every box</h2><p>Tap the card to flip it.</p>
+ <div class="card" id="cd" role="button" tabindex="0" aria-label="Flip the card"><div class="face fr"><img src="logo.png" alt=""></div><div class="face bk"><b>Thanks for taking your first step.</b><span>Wear it, snap it, tag us. We’ll repost your fit.</span><em>Hoodie No. ______</em><small id="cig"></small></div></div>
+</section>
+</main>
+<footer><h2>Ready to take your first step?</h2><a class="btn pri ig" target="_blank" rel="noopener">Message us on Instagram</a><img src="logo.png" alt="Khatwa"><p>© 2026 Khatwa</p></footer>
+<button class="side" id="open" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Customize</span></button>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Customize" aria-hidden="true">
+ <div class="dh"><h2>Customize</h2><button id="close">Close</button></div>
+ <div class="g"><b>Color<span id="cn"></span></b><div class="sw" id="sw"></div></div>
+ <div class="g"><b>Size</b><div class="chips" id="sz"></div></div>
+ <div class="g"><b>Fit</b><div class="chips" id="ft"></div></div>
+ <div class="tot"><span>Price</span><strong id="pr2"></strong></div>
+ <a class="btn pri ord" target="_blank" rel="noopener">Order on Instagram</a>
+</aside>
+<div id="veil"><div class="strips"><i></i><i></i><i></i><i></i><i></i></div><div class="vc"><img src="logo.png" alt=""><small id="vn"></small></div></div><div id="t" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

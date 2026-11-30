@@ -1,0 +1,125 @@
+:root{color-scheme:dark;--ink:#f4f3ee;--mut:#8f8e89;--glow:#5a5a64;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:#000;color:var(--ink);font:400 1rem/1.7 "Instrument Sans",system-ui,sans-serif;overflow-x:hidden}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(1.1rem + env(safe-area-inset-top,0px)) 1.5rem 1rem}
+.mark{height:30px;display:block}
+nav .ig{color:var(--ink);text-decoration:none;font-weight:500;border-bottom:1px solid rgba(244,243,238,.4);padding-bottom:2px}
+#stage{min-height:100svh;max-width:1240px;margin:auto;padding:6.5rem 1.5rem 3rem;display:grid;gap:2rem;align-items:center}
+@media(min-width:900px){#stage{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:4rem}}
+@media(max-width:899px){.view{order:-1}}
+.info{display:grid;gap:1.1rem;justify-items:start}
+.info p{color:var(--mut);max-width:34ch}
+.info .price{color:var(--ink);font:italic 500 1.9rem "Bodoni Moda",Georgia,serif}
+h1{font:500 clamp(2.8rem,6.5vw,5rem)/1 "Bodoni Moda",Georgia,serif;letter-spacing:-.015em}
+.tabs{display:flex;gap:1.4rem}
+.tabs button{color:var(--mut);padding:.2rem 0;border-bottom:1px solid transparent;transition:.3s}
+.tabs .on{color:var(--ink);border-color:var(--ink)}
+.sum{color:var(--mut);text-align:left;text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-block;padding:.9rem 1.9rem;border:1px solid rgba(244,243,238,.4);border-radius:99px;color:var(--ink);text-decoration:none;font-weight:500;cursor:pointer;transition:background .3s,color .3s}
+.pri{background:var(--ink);color:#000;border-color:var(--ink)}
+.pri:hover{background:transparent;color:var(--ink)}
+.frame{position:relative;width:min(100%,calc(64svh*.75));margin:auto}
+.screen{position:relative;width:100%;aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);display:grid;place-items:center}
+.screen>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in;animation:fi .5s both}
+@keyframes fi{from{opacity:0}}
+.screen canvas{position:absolute;inset:0;cursor:grab;touch-action:pan-y}
+.ph{color:var(--mut);text-align:center;padding:1rem;font-size:.9rem;border:1px dashed rgba(244,243,238,.25);border-radius:16px;margin:1rem}
+.zoom{position:absolute;top:12px;right:12px;display:none;padding:.4rem .9rem;border-radius:99px;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:.85rem}
+.zoom.show{display:block}
+.modes{display:flex;gap:.2rem;padding:.25rem;margin:1.2rem auto 0;width:max-content;border:1px solid rgba(244,243,238,.18);border-radius:99px}
+.modes button{padding:.4rem 1.2rem;border-radius:99px;color:var(--mut);transition:.3s}
+.modes .on{background:var(--ink);color:#000}
+.side{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:30;writing-mode:vertical-rl;display:flex;align-items:center;gap:.7rem;padding:1.1rem .7rem 1.1rem;padding-right:calc(.7rem + env(safe-area-inset-right,0px));background:var(--ink);color:#000;border-radius:14px 0 0 14px;font-weight:500}
+.side svg{width:18px;height:18px}
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .4s}
+.open .scrim{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:50;width:min(92vw,400px);padding:calc(1.4rem + env(safe-area-inset-top,0px)) 1.6rem calc(1.6rem + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:1.8rem;overflow:auto;background:rgba(12,12,12,.88);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border-left:1px solid rgba(255,255,255,.1);transform:translateX(100%);visibility:hidden;transition:transform .55s cubic-bezier(.65,0,.25,1),visibility 0s .55s}
+.open .drawer{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.65,0,.25,1)}
+.dh{display:flex;justify-content:space-between;align-items:center}
+.dh h2{font:italic 500 1.9rem "Bodoni Moda",Georgia,serif}
+#close{color:var(--mut);text-decoration:underline;text-underline-offset:4px}
+.g{display:grid;gap:.7rem}
+.g b{font-weight:400;color:var(--mut)}
+.g b span{color:var(--ink);margin-left:.6rem}
+.sw{display:flex;gap:.7rem}
+.sw button{width:2.7rem;height:2.7rem;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);transition:.3s}
+.sw .on{border-color:var(--ink);transform:scale(1.1)}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.chips button{padding:.7rem 0;border:1px solid rgba(244,243,238,.22);border-radius:12px;transition:.25s}
+.chips .on{background:var(--ink);color:#000;border-color:var(--ink)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(255,255,255,.12);padding-top:1.2rem;margin-top:auto}
+.tot strong{font:italic 500 1.6rem "Bodoni Moda",Georgia,serif}
+#card{min-height:90svh;display:grid;place-content:center;justify-items:center;gap:.5rem;padding:4rem 1.25rem;text-align:center;perspective:1200px}
+#card h2{font:500 clamp(2rem,5vw,3rem)/1.1 "Bodoni Moda",Georgia,serif}
+#card>p{color:var(--mut)}
+.card{position:relative;width:min(88vw,440px);aspect-ratio:90/55;margin-top:1.4rem;cursor:pointer;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.65,0,.25,1)}
+.card.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;display:grid;place-content:center;justify-items:center;gap:.3rem;padding:1.2rem;box-shadow:0 30px 50px rgba(0,0,0,.6)}
+.fr{background:#000;outline:1.5px dashed #9c2a42;outline-offset:-10px}
+.fr img{width:78%}
+.bk{background:linear-gradient(145deg,#7a1a2e,#3a0b16);transform:rotateY(180deg);font-size:.85rem}
+.bk b{font:italic 500 1.25rem/1.3 "Bodoni Moda",Georgia,serif}
+.bk em{font-style:normal;color:rgba(244,243,238,.7);margin-top:.5rem}
+.bk small{opacity:.8}
+footer{padding:4rem 1.5rem 3rem;text-align:center;display:grid;justify-items:center;gap:1rem;color:var(--mut);font-size:.85rem}
+footer img{width:min(70vw,360px)}
+#veil{position:fixed;inset:0;z-index:60;pointer-events:none}
+.strips{position:absolute;inset:0;display:flex}
+.strips i{flex:1;margin-right:-1px;background:linear-gradient(180deg,var(--glow),#000 150%);clip-path:inset(100% 0 0 0)}
+.strips i:nth-child(2n){filter:brightness(.72)}
+.strips i:nth-child(3){filter:brightness(1.2)}
+.vc{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:1rem}
+.vc img{width:min(76vw,540px);opacity:0}
+.vc small{font:italic 500 1.4rem "Bodoni Moda",Georgia,serif;opacity:0}
+#t{position:fixed;left:0;right:0;bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));margin:auto;width:max-content;max-width:90vw;padding:.7rem 1.2rem;border-radius:99px;background:var(--ink);color:#000;opacity:0;transform:translateY(1rem);transition:.4s;pointer-events:none;z-index:70}
+#t.show{opacity:1;transform:none}
+.lb{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.92);display:grid;place-items:center;padding:1rem;cursor:zoom-out}
+.lb img{max-width:100%;max-height:100%;object-fit:contain}
+html{scroll-padding-top:calc(4.5rem + env(safe-area-inset-top,0px))}
+nav{background:linear-gradient(rgba(0,0,0,.85),rgba(0,0,0,0))}
+.links{display:none;gap:2rem}
+@media(min-width:900px){.links{display:flex}}
+.links a{color:var(--mut);text-decoration:none;transition:color .3s}
+.links a:hover{color:var(--ink)}
+.dock{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1.1rem}
+.dock .sw button{width:2.3rem;height:2.3rem}
+.dock span{color:var(--mut);min-width:4.5rem}
+.sec{max-width:1240px;margin:auto;padding:7rem 1.5rem}
+.sec>h2{font:500 clamp(2rem,5vw,3.4rem)/1.1 "Bodoni Moda",Georgia,serif;margin-bottom:.6rem}
+.lead{color:var(--mut);max-width:48ch;margin-bottom:2.5rem}
+#story{min-height:100svh;display:grid;align-items:center}
+.mani{font:500 clamp(2rem,5.4vw,4.2rem)/1.18 "Bodoni Moda",Georgia,serif;max-width:24ch}
+.mani span{color:rgba(244,243,238,.16);transition:color .6s}
+.mani span.on{color:var(--ink)}
+.grid2{display:grid;gap:2rem}
+@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+.cc{display:grid;gap:1rem}
+.cf,.lk{aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);display:grid;place-items:center}
+.cf img,.lk img{width:100%;height:100%;object-fit:cover;display:block}
+.lk img{cursor:zoom-in}
+.ci{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.2rem}
+.ci h3{font:500 1.8rem "Bodoni Moda",Georgia,serif}
+.ci p{color:var(--mut)}
+.ci .btn{margin-left:auto;padding:.6rem 1.4rem}
+.fits{display:grid;gap:1rem}
+@media(min-width:760px){.fits{grid-template-columns:repeat(3,1fr)}}
+.fc{text-align:left;padding:1.8rem;border:1px solid rgba(244,243,238,.18);border-radius:18px;display:grid;gap:.6rem;background:rgba(255,255,255,.02);transition:.3s}
+.fc h3{font:500 1.7rem "Bodoni Moda",Georgia,serif}
+.fc p{color:var(--mut)}
+.fc.on{border-color:var(--ink);background:rgba(244,243,238,.07)}
+.look{display:grid;gap:.8rem;grid-template-columns:repeat(2,1fr)}
+@media(min-width:760px){.look{grid-template-columns:repeat(3,1fr)}}
+.lk{border-radius:16px}
+.steps{display:grid;gap:2rem}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.st{border-top:1px solid rgba(244,243,238,.25);padding-top:1.2rem;display:grid;gap:.5rem;align-content:start}
+.st b{font:italic 500 2.6rem/1 "Bodoni Moda",Georgia,serif}
+.st h3{font-size:1.15rem;font-weight:500}
+.st p{color:var(--mut)}
+footer h2{color:var(--ink);font:500 clamp(2rem,5vw,3.4rem)/1.1 "Bodoni Moda",Georgia,serif}
+footer img{margin-top:2.5rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
